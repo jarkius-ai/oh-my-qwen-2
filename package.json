@@ -1,0 +1,62 @@
+{
+  "name": "oh-my-qwen",
+  "version": "1.0.0",
+  "description": "Oracle skills + workflow layer for Qwen Code. One soul: skills, commands, and omq workflow in one package.",
+  "type": "module",
+  "bin": {
+    "omq": "./src/cli/index.ts",
+    "omq-skills": "./src/cli/index.ts"
+  },
+  "files": [
+    "src",
+    "commands",
+    "scripts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun scripts/ensure-vfs-stub.ts && bun build src/cli/index.ts --outdir dist --target bun --minify",
+    "dev": "bun run src/cli/index.ts",
+    "test": "bun test __tests__/",
+    "compile": "bun scripts/compile.ts",
+    "version": "bun run compile && git add README.md",
+    "prepare": "lefthook install",
+    "prepublishOnly": "bun run compile && bun run build",
+    "setup": "./scripts/setup.sh",
+    "install-all": "bun run src/cli/index.ts install -g -y --agent qwen --with-commands && cp commands/omq.md ~/.qwen/commands/ && cp commands/omq/*.md ~/.qwen/commands/omq/ && mkdir -p ~/.omq && echo '✅ All skills + omq commands installed'"
+  },
+  "keywords": [
+    "qwen-code",
+    "oracle",
+    "skills",
+    "omq",
+    "workflow",
+    "ai-agents",
+    "cli",
+    "bun"
+  ],
+  "author": "Jarkius (https://github.com/Jarkius)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jarkius/oh-my-qwen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jarkius/oh-my-qwen/issues"
+  },
+  "homepage": "https://github.com/Jarkius/oh-my-qwen#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.6",
+    "@types/node": "^20.0.0",
+    "lefthook": "^2.0.15",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.7.0",
+    "commander": "^12.0.0",
+    "mqtt": "^5.14.1"
+  },
+  "skillTag": "[core]"
+}

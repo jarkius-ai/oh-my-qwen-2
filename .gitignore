@@ -1,6 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# OS
+.DS_Store
+
 # Symlinks to external dirs
 qwen-config
 arra-source
 
-# OS
-.DS_Store
+# IDE
+.vscode/
+.idea/
+
+# Leethook binary
+lefthook

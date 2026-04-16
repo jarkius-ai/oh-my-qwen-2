@@ -1,0 +1,63 @@
+#!/usr/bin/env bun
+
+// Build-time define for compiled binaries
+declare const IS_COMPILED: boolean;
+
+// Bun runtime check - skip in compiled mode (binary embeds Bun)
+try {
+  if (!(typeof IS_COMPILED !== 'undefined' && IS_COMPILED) && typeof Bun === 'undefined') {
+    console.error(`
+❌ oh-my-qwen requires Bun runtime
+
+You're running with Node.js, but this CLI uses Bun-specific features.
+
+To fix:
+  1. Install Bun: curl -fsSL https://bun.sh/install | bash
+  2. Run: bun run src/cli/index.ts install -g -y --agent qwen
+
+More info: https://bun.sh
+`);
+    process.exit(1);
+  }
+} catch {
+  // IS_COMPILED not defined — running in dev mode, check passed
+}
+
+import { program } from 'commander';
+import pkg from '../../package.json' with { type: 'json' };
+
+import { registerInstall } from './commands/install.js';
+import { registerInit } from './commands/init.js';
+import { registerUninstall } from './commands/uninstall.js';
+import { registerSelect } from './commands/select.js';
+import { registerAgents } from './commands/agents.js';
+import { registerList } from './commands/list.js';
+import { registerProfiles } from './commands/profiles.js';
+import { registerAbout } from './commands/about.js';
+import { registerAwaken } from './commands/awaken.js';
+import { registerXray } from './commands/xray.js';
+import { registerShortcut } from './commands/shortcut.js';
+import { registerContacts } from './commands/contacts.js';
+
+const VERSION = pkg.version;
+
+program
+  .name('oh-my-qwen')
+  .description('Oracle skills + workflow layer for Qwen Code — skills, commands, and omq workflow in one package')
+  .version(VERSION);
+
+// Register all commands (agents first — most useful for discovery)
+registerAgents(program);
+registerInstall(program, VERSION);
+registerInit(program, VERSION);
+registerUninstall(program, VERSION);
+registerSelect(program, VERSION);
+registerList(program);
+registerProfiles(program);
+registerAbout(program, VERSION);
+registerAwaken(program, VERSION);
+registerXray(program, VERSION);
+registerShortcut(program);
+registerContacts(program);
+
+program.parse();
