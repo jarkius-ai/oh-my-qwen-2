@@ -1,19 +1,63 @@
+```
 # Dependencies
 node_modules/
 
-# Build output
+# Build artifacts
 dist/
+build/
+target/
 
-# OS
+# Python specific
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+*.tmp
+*.swp
+*.swo
 .DS_Store
+Thumbs.db
 
-# Symlinks to external dirs
-qwen-config
-arra-source
-
-# IDE
+# Editor specific
 .vscode/
 .idea/
+*.swp
+*.swo
+*.tmp
 
-# Leethook binary
-lefthook
+# Environment variables
+.env
+.env.local
+*.env.*
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Icon?
+```
