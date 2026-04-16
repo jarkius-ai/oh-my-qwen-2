@@ -180,8 +180,8 @@ Look for these fields in CLAUDE.md under Identity, Demographics, or Birth Contex
 **OS**: Darwin 25.2.0
 
 ## Location
-**Project**: arra-oracle-skills-cli
-**Path**: /Users/nat/Code/.../arra-oracle-skills-cli
+**Project**: oh-my-qwen
+**Path**: /Users/nat/Code/.../oh-my-qwen
 
 ## Philosophy
 > "The Oracle Keeps the Human Human"

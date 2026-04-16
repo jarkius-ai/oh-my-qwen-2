@@ -98,9 +98,9 @@ When `--timeline` flag is present, group sessions by date instead of a flat tabl
                   · · ·   sleeping / offline
 08:48–09:11    23m   homelab        Update Fleet Runbook + Explore black.local
 09:11–11:30   139m   homelab        Set Up KVM OpenClaw Node on black.local
-09:37–12:51   194m   Nat-s-Agents   /recap → supergateway → CF ZT → arra-oracle-v3 dig
+09:37–12:51   194m   Nat-s-Agents   /recap → supergateway → CF ZT → oh-my-qwen dig
                   · · ·   45m gap
-12:51–13:03    12m   Nat-s-Agents   Dig All + Design arra-oracle-v3 ← current
+12:51–13:03    12m   Nat-s-Agents   Dig All + Design oh-my-qwen ← current
                   · · ·   no session yet
 
 ## Feb 21 (Sat) — Long day: Fleet + Brewing + Skills
@@ -132,7 +132,7 @@ When `--timeline` flag is present, group sessions by date instead of a flat tabl
 After displaying the timeline, log the discovery to Oracle so it's searchable later:
 
 ```
-arra_trace({
+omq_trace({
   query: "dig session [N]",
   project: "[repo-name]",
   foundFiles: [],

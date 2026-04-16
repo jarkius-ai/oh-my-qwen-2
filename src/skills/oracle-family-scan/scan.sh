@@ -3,7 +3,7 @@
 # Usage: ./scan.sh [mode] [options]
 # Modes: scan (default), list, repos, report
 
-REPO="Soul-Brews-Studio/arra-oracle-v3"
+REPO="oh-my-qwen/oracles"
 MODE="${1:-scan}"
 
 # Colors
@@ -84,12 +84,12 @@ case "$MODE" in
   repos)
     header "Oracle Repos on GitHub"
     
-    echo "Searching Soul-Brews-Studio..."
+    echo "Searching oh-my-qwen..."
     echo ""
     echo "| Repo | Description | Updated |"
     echo "|------|-------------|---------|"
     
-    gh search repos "oracle" --owner Soul-Brews-Studio --json name,description,updatedAt --limit 15 \
+    gh search repos "oracle" --owner oh-my-qwen --json name,description,updatedAt --limit 15 \
       --jq '.[] | "| \(.name) | \(.description[0:40] // "—")... | \(.updatedAt | split("T")[0]) |"' 2>/dev/null
     
     echo ""

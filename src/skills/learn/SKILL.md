@@ -366,7 +366,7 @@ For Oracles that want to commit docs but ignore symlinks:
 After writing docs, log the learning to Oracle so it's discoverable via `/trace`:
 
 ```
-arra_learn({
+omq_learn({
   pattern: "Learned [REPO]: [2-3 key insights]",
   concepts: ["learn", "codebase", relevant-tags],
   source: "learn: OWNER/REPO"

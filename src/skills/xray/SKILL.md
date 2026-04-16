@@ -216,7 +216,7 @@ Show memory counts per project:
   Project                          Memories  Size
   ──────────────────────────────── ──────── ──────
   neo-oracle                       14        12.4KB
-  arra-oracle-skills-cli                 8         6.2KB
+  oh-my-qwen                 8         6.2KB
   maw-js                            5         3.1KB
   office-8bit                       3         2.0KB
 
@@ -232,7 +232,7 @@ Show memory counts per project:
 List all installed Oracle skills with their profiles and status.
 
 ```bash
-arra-oracle-skills list -g
+oh-my-qwen list -g
 ```
 
 Display:
@@ -255,7 +255,7 @@ Display:
 
 ### How to gather
 
-1. Run `arra-oracle-skills list -g` to get installed skills
+1. Run `oh-my-qwen list -g` to get installed skills
 2. Cross-reference with profiles from `profiles.ts`
 3. Show which profile each skill belongs to
 

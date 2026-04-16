@@ -108,12 +108,12 @@ export function registerInstall(program: Command, version: string) {
   🔮 Oracle Skills v${version} — Awakened
 
   CLI Commands:
-    arra-oracle-skills agents             # list supported agents
-    arra-oracle-skills about              # prereqs + system status
-    arra-oracle-skills list -g            # show installed skills
-    arra-oracle-skills select -g          # interactive skill picker
-    arra-oracle-skills install -g -y      # reinstall all skills
-    arra-oracle-skills uninstall -g -y    # remove all skills
+    omq agents             # list supported agents
+    omq about              # prereqs + system status
+    omq list -g            # show installed skills
+    omq select -g          # interactive skill picker
+    omq install -g -y      # reinstall all skills
+    omq uninstall -g -y    # remove all skills
 
   Restart your agent to activate skills.
 `);

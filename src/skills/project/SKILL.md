@@ -188,14 +188,14 @@ User: "I want to work on claude-mem"
 → Symlink created, work until done
 
 # User wants to contribute (keep ghq for follow-up)
-User: "Fix a bug in arra-oracle-v3"
-→ /project incubate https://github.com/Soul-Brews-Studio/arra-oracle-v3 --contribute
+User: "Fix a bug in oh-my-qwen"
+→ /project incubate https://github.com/oh-my-qwen/oh-my-qwen --contribute
 → [edit, commit, push]
 → Auto-offload, ghq kept for PR feedback
 
 # User wants quick flash contribution (full cleanup)
-User: "Quick README fix on arra-oracle-skills-cli"
-→ /project incubate https://github.com/Soul-Brews-Studio/arra-oracle-skills-cli --flash
+User: "Quick README fix on oh-my-qwen"
+→ /project incubate https://github.com/oh-my-qwen/oh-my-qwen --flash
 → Issue #17 created
 → Branch: issue-17-fix-readme
 → [edit, commit, push]

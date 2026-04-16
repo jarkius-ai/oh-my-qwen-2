@@ -87,7 +87,7 @@ TRACE_FILE="$ROOT/ψ/memory/traces/$TODAY/${TIME}_[query-slug].md"
 **Fastest. Just Oracle MCP, no subagents.**
 
 ```
-arra_search("[query]", limit=15)
+omq_search("[query]", limit=15)
 ```
 
 Display results and done. Even if empty.
@@ -100,7 +100,7 @@ Display results and done. Even if empty.
 
 **Step 1**: Query Oracle first
 ```
-arra_search("[query]", limit=10)
+omq_search("[query]", limit=10)
 ```
 
 **Step 2**: Check result count
@@ -299,7 +299,7 @@ confidence: [high|medium|low]
 ## Step 6: Log to Oracle MCP
 
 ```
-arra_trace({
+omq_trace({
   query: "[query]",
   project: "[TARGET_NAME]",
   foundFiles: [...],

@@ -241,13 +241,13 @@ async function xrayMemory(project?: string, showAll?: boolean) {
 // ── Register commands ─────────────────────────────────────
 
 export function registerXray(program: Command, version: string) {
-  // arra-oracle-skills inspect [skill]
+  // omq inspect [skill]
   program
     .command('inspect [skill]')
     .description('Inspect a skill — profiles, agents, hooks, hidden status')
     .action(async (skillName?: string) => inspectSkill(skillName));
 
-  // arra-oracle-skills xray memory [project] | arra-oracle-skills xray memory --all
+  // omq xray memory [project] | omq xray memory --all
   program
     .command('xray <target> [project]')
     .description('X-ray deep scan (e.g., xray memory)')
@@ -257,6 +257,6 @@ export function registerXray(program: Command, version: string) {
         return xrayMemory(project, options?.all);
       }
       console.log(`\n  Unknown target: ${target}`);
-      console.log('  Available: arra-oracle-skills xray memory [project] [--all]\n');
+      console.log('  Available: omq xray memory [project] [--all]\n');
     });
 }

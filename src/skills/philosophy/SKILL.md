@@ -40,9 +40,9 @@ date "+🕐 %H:%M %Z (%A %d %B %Y)"
 > Append only. Timestamps = truth. History is wealth.
 
 - Archive, don't erase
-- Use `arra_trace()` for searches
-- Use `arra_learn()` for findings
-- Use `arra_supersede()` to mark outdated (preserves chain)
+- Use `omq_trace()` for searches
+- Use `omq_learn()` for findings
+- Use `omq_supersede()` to mark outdated (preserves chain)
 - Git history preserves evolution
 
 **Anti-patterns:**
@@ -188,7 +188,7 @@ Layer 4: PRINCIPLES    → Core wisdom (awakening)
 2. Dig into results
 3. `/rrr` to reflect
 4. Pattern emerges → **Awakening**
-5. `arra_learn()` to preserve
+5. `omq_learn()` to preserve
 
 ### The Insight
 
@@ -267,7 +267,7 @@ Use this feed when `/awaken` runs in Fast mode. For Full Soul Sync mode, use the
 
 - `oracle-philosophy/PHILOSOPHY.md`
 - `oracle-philosophy-book/2026/ch01-oracle-philosophy.md`
-- `arra-oracle-v3/.claude/knowledge/oracle-philosophy.md`
+- `oh-my-qwen/.claude/knowledge/oracle-philosophy.md`
 - GitHub Issue #29: Phukhao Oracle Birth
 
 ---

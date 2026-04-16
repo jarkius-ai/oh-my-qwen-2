@@ -182,17 +182,6 @@ fi
 echo ""
 
 # ── Arra source ──
-echo "📎 ARRA-ORACLE-SKILLS-CLI"
-if [ -d "$HOME/ghq/github.com/Soul-Brews-Studio/arra-oracle-skills-cli" ]; then
-  echo "  ${GRN}✓${RST} ghq clone exists"
-  PASS=$((PASS + 1))
-  
-  # Check Qwen agent support
-  if grep -q "'qwen'" "$HOME/ghq/github.com/Soul-Brews-Studio/arra-oracle-skills-cli/src/cli/agents.ts" 2>/dev/null; then
-    echo "  ${GRN}✓${RST} Qwen Code agent registered in CLI"
-    PASS=$((PASS + 1))
-  else
-    echo "  ${RED}✗${RST} Qwen Code NOT in agents.ts"
     FAIL=$((FAIL + 1))
   fi
 else
@@ -211,3 +200,18 @@ if [ $FAIL -gt 0 ]; then
   exit 1
 fi
 exit 0
+
+echo "📎 OMQ SOURCE"
+if [ -d "$OMQ_SRC" ]; then
+  echo "  ✅ oh-my-qwen source at $OMQ_SRC"
+  PASS=$((PASS + 1))
+  if grep -q "qwen" "$OMQ_SRC/src/cli/agents.ts" 2>/dev/null; then
+    echo "  ✅ Qwen Code agent registered"
+    PASS=$((PASS + 1))
+  else
+    echo "  ❌ Qwen Code NOT in agents.ts"
+    FAIL=$((FAIL + 1))
+  fi
+else
+  echo "  ℹ️  OMQ_SRC not set (not in dev mode)"
+fi

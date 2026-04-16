@@ -2,17 +2,17 @@
 // fleet-scan.ts - My Oracle fleet status via gh CLI
 // Usage: bun fleet-scan.ts
 //
-// Part 1: Oracle births from arra-oracle-v3 issues (single API call)
+// Part 1: Oracle births from oh-my-qwen issues (single API call)
 // Part 2: Open issues across orgs
 // Part 3: Recently pushed Oracle repos
 
 import { $ } from "bun";
 
-const ORACLE_REPO = "Soul-Brews-Studio/arra-oracle-v3";
-const ORGS = ["Soul-Brews-Studio", "laris-co", "nazt"];
+const ORACLE_REPO = "oh-my-qwen/oracles";
+const ORGS = ["oh-my-qwen", "laris-co", "nazt"];
 const BIRTH_PATTERN = /awaken|born|birth|enter.*chat|hello|สวัสดี|arrived/i;
 
-// --- Part 1: Oracle Births from arra-oracle-v3 ---
+// --- Part 1: Oracle Births from oh-my-qwen ---
 type Birth = { number: number; title: string; date: string; author: string };
 
 const birthIssuesRaw = await $`gh issue list --repo ${ORACLE_REPO} --state all --limit 300 --json number,title,createdAt,author --jq '.[] | "\(.number)|\(.title)|\(.createdAt | split("T")[0])|\(.author.login)"'`.text();

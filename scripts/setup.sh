@@ -54,8 +54,8 @@ echo "Installing oracle skills..."
 GLOBAL_FLAG=""
 [ "$GLOBAL" = true ] && GLOBAL_FLAG="-g"
 
-bun run "$PROJECT_DIR/src/cli/index.ts" install $GLOBAL_FLAG -y --agent "$AGENT" --with-commands 2>&1 | tail -5
-log "Oracle skills installed"
+bun run "$PROJECT_DIR/src/cli/index.ts" install $GLOBAL_FLAG -y --agent "$AGENT" --with-commands -p full 2>&1 | tail -5
+log "All oracle skills absorbed (full profile: 26 skills)"
 echo ""
 
 # ── Step 2: Install omq workflow commands ──

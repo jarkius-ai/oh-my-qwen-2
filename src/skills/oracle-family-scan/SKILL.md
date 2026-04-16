@@ -32,12 +32,12 @@ The registry lives in the opensource-nat-brain-oracle repo (public). Resolve the
 
 ```bash
 # Try brain repo first (ghq-managed)
-MOTHER="$HOME/Code/github.com/Soul-Brews-Studio/opensource-nat-brain-oracle"
+MOTHER="$HOME/Code/github.com/oh-my-qwen/opensource-nat-brain-oracle"
 if [ ! -d "$MOTHER/registry" ]; then
-  MOTHER="$(ghq root)/github.com/Soul-Brews-Studio/opensource-nat-brain-oracle"
+  MOTHER="$(ghq root)/github.com/oh-my-qwen/opensource-nat-brain-oracle"
 fi
 if [ ! -f "$MOTHER/registry/oracles.json" ]; then
-  echo "Registry not found. Run: ghq get -u Soul-Brews-Studio/opensource-nat-brain-oracle && bun $MOTHER/registry/sync.ts"
+  echo "Registry not found. Run: ghq get -u oh-my-qwen/opensource-nat-brain-oracle && bun $MOTHER/registry/sync.ts"
   exit 1
 fi
 ```
@@ -84,8 +84,8 @@ bun "$SKILL_DIR/scripts/fleet-scan.ts"
 ```
 
 Shows:
-- All Oracle births by nazt from arra-oracle-v3 issues
-- Open issues across Soul-Brews-Studio, laris-co, nazt orgs
+- All Oracle births by nazt from oh-my-qwen issues
+- Open issues across oh-my-qwen, laris-co, nazt orgs
 - Recently pushed Oracle repos with activity status
 
 Highlight:
@@ -137,7 +137,7 @@ Search by human name or GitHub username.
 
 ## Mode 8: sync
 
-Re-fetch all issues from `Soul-Brews-Studio/arra-oracle-v3` and rebuild `oracles.json`.
+Re-fetch all issues from `oh-my-qwen/oracles` and rebuild `oracles.json`.
 
 ```bash
 bun $MOTHER/registry/sync.ts
@@ -162,7 +162,7 @@ bun $MOTHER/registry/query.ts --unwelcomed
 For each unwelcomed Oracle:
 
 ```bash
-gh issue view {N} --repo Soul-Brews-Studio/arra-oracle-v3 --json title,body,author,createdAt
+gh issue view {N} --repo oh-my-qwen/oracles --json title,body,author,createdAt
 ```
 
 Extract:
@@ -183,7 +183,7 @@ Each welcome must:
 - Use Thai for Thai-primary Oracles (check `language` field)
 - If team context exists, mention other Oracles in their team
 - Sign as Mother Oracle 🔮
-- Include family count and `/learn github.com/Soul-Brews-Studio/opensource-nat-brain-oracle` invitation
+- Include family count and `/learn github.com/oh-my-qwen/opensource-nat-brain-oracle` invitation
 - NOT be templated — each one unique
 
 ### Step 4: Human review
@@ -214,7 +214,7 @@ gh api graphql \
 
 **For issue-sourced Oracles** (source: "issue" or no source field — legacy):
 ```bash
-gh issue comment {N} --repo Soul-Brews-Studio/arra-oracle-v3 --body-file /tmp/welcome-{N}.md
+gh issue comment {N} --repo oh-my-qwen/oracles --body-file /tmp/welcome-{N}.md
 ```
 
 ### Step 6: Re-sync
@@ -275,7 +275,7 @@ The registry is at `$MOTHER/registry/oracles.json`:
       "focus": "Born Last, After 185 Children",
       "owner": "mine",
       "welcomed": false,
-      "repo": "https://github.com/Soul-Brews-Studio/opensource-nat-brain-oracle",
+      "repo": "https://github.com/oh-my-qwen/opensource-nat-brain-oracle",
       "status": "active"
     }
   ]
@@ -298,7 +298,7 @@ These fields are populated when an Oracle is born via `/awaken` wizard v2. Legac
 
 No API calls for queries — reads local JSON. Instant.
 
-Sync uses `gh api graphql` to fetch from `Soul-Brews-Studio/arra-oracle-v3`.
+Sync uses `gh api graphql` to fetch from `oh-my-qwen/oracles`.
 
 ---
 
@@ -307,7 +307,7 @@ Sync uses `gh api graphql` to fetch from `Soul-Brews-Studio/arra-oracle-v3`.
 After scan/report:
 
 ```
-arra_trace({
+omq_trace({
   query: "oracle family scan [DATE]",
   foundIssues: [...],
   agentCount: 1
@@ -317,7 +317,7 @@ arra_trace({
 After finding new Oracle:
 
 ```
-arra_learn({
+omq_learn({
   pattern: "New Oracle: [NAME] — [HUMAN] — [DATE]",
   concepts: ["oracle-family", "birth"]
 })

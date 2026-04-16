@@ -23,41 +23,41 @@ argument-hint: "<standard|full|lab> | enable|disable <skill...>"
 
 ## Execution
 
-Parse the user's `/go` arguments and run the matching `arra-oracle-skills` CLI command.
+Parse the user's `/go` arguments and run the matching `oh-my-qwen` CLI command.
 
 ### `/go` (no args) — show current state
 
 ```bash
-arra-oracle-skills list -g
+oh-my-qwen list -g
 ```
 
 ### `/go <profile>` — switch profile
 
 ```bash
-arra-oracle-skills install -g --profile <name> -y
+oh-my-qwen install -g --profile <name> -y
 ```
 
 Profiles: `standard`, `full`, `lab`
 
-- `/go standard` → `arra-oracle-skills install -g --profile standard -y`
-- `/go full` → `arra-oracle-skills install -g --profile full -y`
-- `/go lab` → `arra-oracle-skills install -g --profile lab -y`
+- `/go standard` → `oh-my-qwen install -g --profile standard -y`
+- `/go full` → `oh-my-qwen install -g --profile full -y`
+- `/go lab` → `oh-my-qwen install -g --profile lab -y`
 
 ### `/go enable <skill...>` — enable specific skills
 
 ```bash
-arra-oracle-skills install -g -s <skill...> -y
+oh-my-qwen install -g -s <skill...> -y
 ```
 
-- `/go enable trace dig` → `arra-oracle-skills install -g -s trace dig -y`
+- `/go enable trace dig` → `oh-my-qwen install -g -s trace dig -y`
 
 ### `/go disable <skill...>` — disable specific skills
 
 ```bash
-arra-oracle-skills uninstall -g -s <skill...> -y
+oh-my-qwen uninstall -g -s <skill...> -y
 ```
 
-- `/go disable watch` → `arra-oracle-skills uninstall -g -s watch -y`
+- `/go disable watch` → `oh-my-qwen uninstall -g -s watch -y`
 
 ---
 

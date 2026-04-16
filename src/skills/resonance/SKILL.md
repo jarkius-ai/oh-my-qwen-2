@@ -68,7 +68,7 @@ Write to: `$PSI/memory/resonance/YYYY-MM-DD_HHMM_slug.md`
 ### 3. Sync to Oracle (if available)
 
 ```
-arra_learn({
+omq_learn({
   pattern: "[resonance title]: [what resonated]",
   concepts: ["resonance", ...tags],
   source: "resonance: [repo-name]"

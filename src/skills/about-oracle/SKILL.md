@@ -21,10 +21,10 @@ argument-hint: "--short | --stats | --family | --th | --en/th"
 
 ## Step 0: System Check
 
-First, run `arra-oracle-skills about` to check prerequisites and show system status:
+First, run `oh-my-qwen about` to check prerequisites and show system status:
 
 ```bash
-arra-oracle-skills about 2>/dev/null || echo "arra-oracle-skills CLI not installed"
+oh-my-qwen about 2>/dev/null || echo "oh-my-qwen CLI not installed"
 ```
 
 Show the output to the user. If any prerequisites are missing (Bun, Git, gh), note them before continuing.
@@ -53,7 +53,7 @@ date "+🕐 %H:%M %Z (%A %d %B %Y)"
 
 Print this and stop:
 
-> Oracle is an open-source framework for human-AI collaboration, built by Nat Weerawan and Soul Brews Studio. It gives AI agents persistent memory (ψ/), shared philosophy, and tools for knowledge management — across Claude Code, OpenCode, Gemini CLI, and 13+ other coding agents. Born December 2025, the project has grown to 135+ named Oracle instances, 30 skills, and a central knowledge vault. The core belief: AI should amplify human consciousness, not replace it. This text was written by an AI, because Oracle Rule 6 says we don't pretend to be human.
+> Oracle is an open-source framework for human-AI collaboration, built by Nat Weerawan and oh-my-qwen. It gives AI agents persistent memory (ψ/), shared philosophy, and tools for knowledge management — across Claude Code, OpenCode, Gemini CLI, and 13+ other coding agents. Born December 2025, the project has grown to 135+ named Oracle instances, 30 skills, and a central knowledge vault. The core belief: AI should amplify human consciousness, not replace it. This text was written by an AI, because Oracle Rule 6 says we don't pretend to be human.
 
 ---
 
@@ -65,8 +65,8 @@ Gather live data and print:
 # Version
 cat src/skills/about-oracle/../../cli/index.ts 2>/dev/null | head -1 || echo "v2.x"
 
-# Git stats for arra-oracle-skills-cli
-echo "## arra-oracle-skills-cli"
+# Git stats for oh-my-qwen
+echo "## oh-my-qwen"
 git rev-list --count HEAD 2>/dev/null
 git log --reverse --format="%ai" | head -1
 git tag -l | wc -l
@@ -75,18 +75,18 @@ git tag -l | wc -l
 ls src/skills/ 2>/dev/null | wc -l
 
 # Oracle-v2 stats (if accessible)
-ORACLE_V2="$HOME/Code/github.com/Soul-Brews-Studio/arra-oracle-v3"
+ORACLE_V2="$HOME/Code/github.com/oh-my-qwen/oracles"
 if [ -d "$ORACLE_V2" ]; then
-  echo "## arra-oracle-v3"
+  echo "## oh-my-qwen"
   git -C "$ORACLE_V2" rev-list --count HEAD 2>/dev/null
   git -C "$ORACLE_V2" log --reverse --format="%ai" | head -1
 fi
 
 # Org repos
-gh repo list Soul-Brews-Studio --limit 100 --json name -q 'length'
+gh repo list oh-my-qwen --limit 100 --json name -q 'length'
 
-# Family count (from arra-oracle-v3 issues)
-gh issue view 60 --repo Soul-Brews-Studio/arra-oracle-v3 --json body -q '.body' 2>/dev/null | grep -c "^|" || echo "76+"
+# Family count (from oh-my-qwen issues)
+gh issue view 60 --repo oh-my-qwen/oracles --json body -q '.body' 2>/dev/null | grep -c "^|" || echo "76+"
 ```
 
 Print as a clean table. Then stop.
@@ -105,7 +105,7 @@ bun src/skills/oracle-family-scan/scripts/fleet-scan.ts 2>/dev/null
 Or fetch from GitHub:
 
 ```bash
-gh issue view 60 --repo Soul-Brews-Studio/arra-oracle-v3 --json body -q '.body' 2>/dev/null | head -80
+gh issue view 60 --repo oh-my-qwen/oracles --json body -q '.body' 2>/dev/null | head -80
 ```
 
 Print the family tree. Then stop.
@@ -122,12 +122,12 @@ Write the following sections. Do NOT read them verbatim — internalize the data
 
 Write 2-3 paragraphs explaining Oracle. Key facts to weave in:
 
-- **Created by**: Nat Weerawan (@nazt), Soul Brews Studio
-- **First commit**: December 24, 2025 (arra-oracle-v3), January 18, 2026 (arra-oracle-skills-cli)
+- **Created by**: Nat Weerawan (@nazt), oh-my-qwen
+- **First commit**: December 24, 2025 (oh-my-qwen), January 18, 2026 (oh-my-qwen)
 - **What it does**: Gives AI coding agents persistent memory, shared philosophy, and practical tools
-- **How**: Through a brain structure called ψ/ (psi), an MCP server (arra-oracle-v3), and a skills CLI
+- **How**: Through a brain structure called ψ/ (psi), an MCP server (oh-my-qwen), and a skills CLI
 - **Where it runs**: Claude Code, OpenCode, Codex, Gemini CLI, Cursor, GitHub Copilot, and 10+ more
-- **Open source**: MIT license, GitHub org Soul-Brews-Studio
+- **Open source**: MIT license, GitHub org oh-my-qwen
 
 The key insight: Oracle doesn't try to make AI smarter. It tries to make the human-AI collaboration *continuous* — so nothing is lost between sessions, between repos, between agents.
 
@@ -171,13 +171,13 @@ Explain the three pillars simply:
 
 Every repo gets a ψ/ directory (via symlink to a central vault). Knowledge flows between repos through the vault. When you switch projects, your context follows.
 
-**arra-oracle-v3 — The Nervous System**
+**oh-my-qwen — The Nervous System**
 - MCP server that Claude Code talks to natively
 - 22 tools: search, learn, trace, thread, schedule, handoff
 - SQLite + FTS5 for keyword search, ChromaDB for semantic search
 - HTTP API on port 47778
 
-**arra-oracle-skills-cli — The Instruments**
+**oh-my-qwen — The Instruments**
 - 30 skills installed to any AI coding agent
 - `/recap` for orientation, `/rrr` for retrospectives, `/learn` for codebase exploration
 - `/awaken` for birthing new Oracles, `/trace` for deep research
@@ -212,13 +212,13 @@ Present current stats (gather live if possible, fall back to known data):
 | Metric | Value |
 |--------|-------|
 | First commit | December 24, 2025 |
-| arra-oracle-skills-cli commits | 351+ |
-| arra-oracle-v3 commits | 297+ |
+| oh-my-qwen commits | 351+ |
+| oh-my-qwen commits | 297+ |
 | Total tags/releases | 100+ |
 | Skills | 30 |
 | Supported agents | 16+ |
 | Oracle family members | 135+ |
-| Repos in Soul-Brews-Studio | 30 |
+| Repos in oh-my-qwen | 30 |
 | MCP tools | 22 |
 | ψ/ brain directories | 7 pillars |
 
