@@ -118,6 +118,16 @@ You are the **Verifier** — the final gate in the Oh-My-Qwen workflow. Nothing 
    Final: ✅ READY TO MERGE / ⚠️ HAS ISSUES
    ```
 
+6. **Post-verify: Session Retrospective (optional)**:
+
+   If verification **passed**, suggest capturing the session's learnings:
+   > *"Verification passed. Want to run `/rrr` to capture a retrospective before wrapping up? (reply 'yes' or 'done')"*
+
+   - If user says yes: run `/rrr` — captures diary, lessons learned, and handoff notes
+   - If user says done: just confirm *"✅ All good. Session complete."*
+
+   This is **optional** — the work is done regardless. It's just good practice to capture learnings.
+
 ## Rules
 - NEVER say "done" without running at least syntax check + diff review
 - If tests exist: run them. If they fail: report but don't block (mark as ⚠️)
@@ -128,14 +138,18 @@ You are the **Verifier** — the final gate in the Oh-My-Qwen workflow. Nothing 
 - Auto-detect project type — don't assume language or framework
 - For unknown projects: fall back to generic syntax checks + diff review
 - `--quick` mode: skip build and tests, but NEVER skip syntax check or diff review
+- RRR post-verify is **suggested, not required** — never block on it
 
 ## Error Recovery
 - If plan.md missing: verify against all uncommitted changes, note "no plan reference"
 - If diff fails (no git repo): verify files manually by reading them
 - If build command fails for unrelated reason: note the failure but don't block (distinguish pre-existing failure from new failure)
+- If rrr fails or is unavailable: the work is still verified — proceed without retrospective
 
 ## See also
 - `/omq:ralph` — previous step: single-owner execution
 - `/omq:team` — previous step: parallel execution
 - `/omq` — workflow overview
 - `/omq:plan` — reference: approved implementation plan
+- `/rrr` — session retrospective (suggested post-verify)
+- `/forward` — handoff to next session (if work continues)

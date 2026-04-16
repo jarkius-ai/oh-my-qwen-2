@@ -19,6 +19,19 @@ If `{{args}}` is empty, ask: "What do you want to work on?"
 If `{{args}}` contains `--quick`, skip to step 3 (synthesize scope from args alone — no questions).
 If `{{args}}` has content, proceed with full scoping.
 
+## Pre-flight: Session Orientation
+
+Before interviewing, check if the session is fresh or resumed:
+```bash
+cat ~/.omq/stage 2>/dev/null || echo "no_previous_state"
+```
+
+- If `no_previous_state` or session just started: **suggest** running `/recap` first to orient. Say: *"Quick orientation check — want me to run `/recap` first to see where we left off? (reply 'yes' or 'skip')"*
+- If user says yes: run `/recap` then proceed to interview.
+- If user says skip or state already exists: proceed directly to interview.
+
+**This is optional** — interview works fine without recap. It's just good practice to orient first.
+
 ## Modes
 
 | Mode | Behavior | When to use |
@@ -70,11 +83,14 @@ If `{{args}}` has content, proceed with full scoping.
 - If the request is already crystal clear, say so and skip to plan
 - Always ground questions in the actual codebase, not assumptions
 - `--quick` mode: trust the user's args, don't second-guess
+- Recap pre-flight is **suggested, not required** — never block the workflow
 
 ## Error Recovery
 - If codebase scan fails (not a git repo, permission denied): proceed with questions based on args alone
 - If user provides insufficient args in `--quick` mode: warn and ask for minimum scope
+- If recap fails or is unavailable: proceed without it — interview still works
 
 ## See also
+- `/recap` — session orientation (suggested pre-flight)
 - `/omq` — workflow overview
 - `/omq:plan` — next step: architecture and approval
