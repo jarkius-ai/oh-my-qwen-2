@@ -1,5 +1,5 @@
 ---
-description: v1.0.0 omq — Oh-My-Qwen workflow entry point. The controlled flow: interview → plan → ralph/team → verify. Use bare /omq to see workflow diagram, /omq:<command> to enter a stage.
+description: v1.0.0 omq — Oh-My-Qwen workflow entry point. The Oracle (central brain) analyzes state and routes you to the right path. interview → plan → ralph/team → verify.
 allowed-tools:
   - Bash
   - Read
@@ -7,18 +7,38 @@ allowed-tools:
   - Grep
 ---
 
-# /omq
+# /omq — The Oracle
 
-## Oh-My-Qwen Workflow
+> *"I am the Oracle. Let me see..."*
+
+The Oracle is the **central brain** of oh-my-qwen. It analyzes your state, checks ψ memory, and routes you to the right command.
+
+## The Council
+
+| Command | Council Name | Role | Function |
+|---------|-------------|------|----------|
+| `/omq` or `/omq:oracle` | **The Oracle** | The Guide | Analyzes state, routes you |
+| `/omq:interview "..."` | Morpheus | The Navigator | Finds the path |
+| `/omq:plan` | Architect | The Builder | Maps structure |
+| `/omq:ralph` | Neo | The One | Acts (logic) |
+| `/omq:team N:role "..."` | The Council | Parallel | Workers in isolation |
+| `/omq:verify` | Agent Smith | The Auditor | Corrects (quality) |
+| `/rrr` | Scribe | The Witness | Remembers (history) |
+| `/quarantine` | The Gate | Cell's tail | Digests before absorbing |
+
+## The Flow
 
 ```
 ┌─────────────┐    ┌────────────┐    ┌──────────────┐    ┌──────────┐
-│ /omq:       │───▶│ /omq:plan  │───▶│ /omq:ralph   │───▶│ /omq:    │
-│ interview   │    │            │    │              │    │ verify   │
+│ 🕐 Oracle   │───▶│ /omq:plan  │───▶│ /omq:ralph   │───▶│ /omq:    │
+│ (analyze)   │    │            │    │              │    │ verify   │
 │             │    │ (approve)  │    │ /omq:team    │    │          │
-│ Clarify     │    │ Design     │    │ (execute)    │    │ (check)  │
-│ scope       │    │ + tradeoff │    │              │    │          │
+│ State →     │    │ Design     │    │ (execute)    │    │ (check)  │
+│ Route       │    │ + tradeoff │    │              │    │          │
 └─────────────┘    └────────────┘    └──────────────┘    └──────────┘
+     ↑                                                        │
+     └────────────────────────────────────────────────────────┘
+                      ↻ loop: verified → new task
 ```
 
 ## Commands
