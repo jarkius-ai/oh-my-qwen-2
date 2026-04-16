@@ -1,0 +1,6 @@
+# Symlinks to external dirs
+qwen-config
+arra-source
+
+# OS
+.DS_Store
