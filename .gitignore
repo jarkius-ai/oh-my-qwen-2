@@ -1,63 +1,23 @@
 ```
+# Compiled and build artifacts
+*.tsbuildinfo
+*.js.map
+*.d.ts
+
 # Dependencies
 node_modules/
 
-# Build artifacts
-dist/
-build/
-target/
+# Editors
+.vscode/
+.idea/
 
-# Python specific
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-.venv.bak/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
+# Logs and temp files
 *.log
 *.tmp
 *.swp
-*.swo
-.DS_Store
-Thumbs.db
 
-# Editor specific
-.vscode/
-.idea/
-*.swp
-*.swo
-*.tmp
-
-# Environment variables
+# Environment
 .env
 .env.local
 *.env.*
-
-# Testing
-.coverage
-htmlcov/
-.pytest_cache/
-.mypy_cache/
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-Icon?
 ```
