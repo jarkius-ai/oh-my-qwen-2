@@ -21,12 +21,14 @@ That's it. One command. Everything installed.
 
 ## What You Get
 
-### Oracle Skills (27 skills)
+### Oracle Skills (29 skills)
 
-Session management, code exploration, multi-agent coordination, and more:
+Session management, code exploration, multi-agent coordination, skill metabolism:
 
 | Skill | Command | Purpose |
 |-------|---------|---------|
+| `/absorb` | **NEW** Absorption engine | Fetch, digest, adapt external skills/plugins from GitHub, local paths, URLs |
+| `/digest` | **NEW** Digestion engine | Analyze skills, extract reusable patterns, build pattern catalog |
 | `/recap` | Session orientation | Where are we? What's pending? Git state, handoffs |
 | `/rrr` | Retrospective | Capture learnings, diary, next steps |
 | `/learn` | Code exploration | Study a repo with parallel agents |
@@ -40,7 +42,9 @@ Session management, code exploration, multi-agent coordination, and more:
 | `/contacts` | Agent registry | Who can I talk to? |
 | `/awaken` | Oracle birth | Create a new Oracle identity |
 | `/go` | Profile switch | standard / full / lab skill profiles |
-| ... and 14 more | | |
+| `/quarantine` | The Gate | Review and approve updates before blending |
+| `/philosophy` | Oracle principles | The 6 Principles + Rule 7 |
+| ... and 12 more | | |
 
 ### omq Workflow Commands (6 commands)
 
